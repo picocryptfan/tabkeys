@@ -1,0 +1,6 @@
+#!/bin/sh
+# Show TabKeys (start it if needed); never hides it.
+if pgrep -u "$USER" -f 'tabkeys/tabkeys.py' >/dev/null; then
+    exec pkill -USR2 -u "$USER" -f 'tabkeys/tabkeys.py'
+fi
+exec "$HOME/.local/bin/tabkeys"

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Hide TabKeys if it is on the screen. An older one that doesn't know this signal is left alone (it would end).
+for p in $(pgrep -u "$USER" -f 'tabkeys/tabkeys.py'); do
+    [ $((0x$(awk '/^SigCgt/ {print substr($2, 16, 1)}' "/proc/$p/status") & 1)) = 1 ] && kill -HUP "$p"
+done
+exit 0
